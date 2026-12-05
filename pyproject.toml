@@ -1,0 +1,33 @@
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.venv
+    | __pycache__
+    | \.git
+)/
+'''
+
+[tool.coverage.run]
+source = [
+    "dataset",
+    "structures",
+    "encoders",
+    "decoders",
+    "medical_transformer",
+    "utils",
+]
+branch = true
+omit = ["tests/*", "run_*.py"]
+
+[tool.coverage.report]
+fail_under = 91
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]

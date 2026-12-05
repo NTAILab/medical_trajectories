@@ -1,0 +1,10 @@
+.vscode
+.venv
+__pycache__
+artifacts/
+results_artifacts/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/

@@ -1,0 +1,10 @@
+services:
+  experiments:
+    build: .
+    image: medical-trajectories:latest
+    gpus: all
+    shm_size: 2gb
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/workspace

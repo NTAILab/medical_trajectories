@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [publication]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: .
+      PYTHONUNBUFFERED: "1"
+      MPLBACKEND: Agg
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/.ghcup
+          df -h
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          grep -Ev '^(nvidia-|cuda-|triton==|torch==)' requirements.txt > /tmp/requirements-ci.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.10.0+cpu"
+          python -m pip install -r /tmp/requirements-ci.txt -r requirements-dev.txt
+      - name: Run tests with coverage
+        run: python -m pytest -q --cov

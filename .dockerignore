@@ -1,0 +1,11 @@
+.git
+.gitignore
+.venv
+**/__pycache__
+**/*.pyc
+.vscode
+
+# experiment outputs come from the host bind mount, never from the image
+artifacts
+results_artifacts
+*.log
